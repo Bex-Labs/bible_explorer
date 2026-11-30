@@ -1,35 +1,39 @@
 /* =========================================================
    Bible Explorer: shared stylesheet
-   A warm, kid-friendly design system used across every page.
+   A simple, kid-friendly design system used across every page:
+   white background, square edges, lots of breathing room.
    ========================================================= */
 
 :root {
-  /* Palette */
-  --color-bg: #fffbf3;
-  --color-bg-alt: #fff3dc;
+  /* Palette: white first, one restrained green accent.
+     Simplicity is the core of the design. No tinted highlight /
+     callout boxes: taglines, notices and sign-in prompts sit as
+     plain text on the white background. */
+  --color-bg: #ffffff;
+  --color-bg-alt: #f7f8f5;
   --color-surface: #ffffff;
-  --color-primary: #e07a2c;
-  --color-primary-dark: #b85e1a;
-  --color-secondary: #2c4a6e;
-  --color-secondary-dark: #1c324c;
-  --color-accent: #4fa787;
-  --color-accent-dark: #357a5f;
-  --color-text: #2b2320;
-  --color-text-muted: #6b5c50;
-  --color-border: #f0e1c9;
+  --color-primary: #2f7d4f;
+  --color-primary-dark: #256b41;
+  --color-secondary: #2f7d4f;
+  --color-secondary-dark: #1f2a22;
+  --color-accent: #2f7d4f;
+  --color-accent-dark: #256b41;
+  --color-text: #222222;
+  --color-text-muted: #666666;
+  --color-border: #e3e6e1;
   --color-danger: #c0392b;
 
   /* Type */
   --font-heading: "Baloo 2", "Nunito", system-ui, sans-serif;
   --font-body: "Nunito", system-ui, -apple-system, sans-serif;
 
-  /* Layout */
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 28px;
-  --shadow-soft: 0 8px 24px rgba(43, 35, 32, 0.08);
-  --shadow-lift: 0 14px 34px rgba(43, 35, 32, 0.14);
-  --max-width: 1140px;
+  /* Layout: square edges throughout, minimal shadows */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --shadow-soft: 0 1px 3px rgba(34, 34, 34, 0.06);
+  --shadow-lift: 0 2px 8px rgba(34, 34, 34, 0.08);
+  --max-width: 1020px;
 }
 
 * {
@@ -87,13 +91,13 @@ img { max-width: 100%; display: block; }
   font-weight: 600;
   font-size: 1rem;
   padding: 0.85em 1.7em;
-  border-radius: 999px;
+  border-radius: 0;
   border: 2px solid transparent;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  transition: background 0.15s ease;
   text-decoration: none;
 }
-.btn:hover { text-decoration: none; transform: translateY(-2px); }
+.btn:hover { text-decoration: none; }
 
 .btn-primary {
   background: var(--color-primary);
@@ -117,15 +121,14 @@ img { max-width: 100%; display: block; }
 .btn-outline:hover { background: var(--color-secondary); color: #fff; }
 
 .btn-block { width: 100%; }
-.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
 /* ---------- Header / Nav ---------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 251, 243, 0.92);
-  backdrop-filter: saturate(180%) blur(8px);
+  background: #ffffff;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -155,9 +158,8 @@ img { max-width: 100%; display: block; }
   width: 40px;
   height: 40px;
   flex-shrink: 0;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--color-surface);
-  box-shadow: 0 0 0 2px var(--color-accent);
 }
 .nav-brand .logo-badge img {
   height: 30px;
@@ -220,7 +222,7 @@ img { max-width: 100%; display: block; }
 /* ---------- Hero ---------- */
 .hero {
   padding: 4.5rem 0 4rem;
-  background: radial-gradient(circle at 85% 20%, var(--color-bg-alt), var(--color-bg) 60%);
+  background: var(--color-bg);
 }
 
 .hero-grid {
@@ -234,17 +236,20 @@ img { max-width: 100%; display: block; }
   .hero-grid { grid-template-columns: 1fr; }
 }
 
+/* Tagline above page headings: plain text on white, no tinted
+   fill, no border, no box. */
 .eyebrow {
-  display: inline-block;
+  display: block;
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 0.85rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-accent-dark);
-  background: rgba(79, 167, 135, 0.14);
-  padding: 0.35em 0.9em;
-  border-radius: 999px;
+  background: transparent;
+  padding: 0;
+  border: none;
+  border-radius: 0;
   margin-bottom: 1rem;
 }
 
@@ -290,7 +295,7 @@ img { max-width: 100%; display: block; }
 .card .icon {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--color-bg-alt);
   display: flex;
   align-items: center;
@@ -304,7 +309,7 @@ img { max-width: 100%; display: block; }
   font-size: 0.78rem;
   font-weight: 700;
   padding: 0.25em 0.7em;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--color-secondary);
   color: #fff;
   letter-spacing: 0.02em;
@@ -359,7 +364,7 @@ img { max-width: 100%; display: block; }
   border: 1.5px solid var(--color-border);
   font-family: var(--font-body);
   font-size: 1rem;
-  background: var(--color-bg);
+  background: #ffffff;
   color: var(--color-text);
 }
 .field input:focus,
@@ -372,19 +377,22 @@ img { max-width: 100%; display: block; }
 
 .form-message {
   margin-top: 1rem;
-  padding: 0.8em 1em;
-  border-radius: var(--radius-sm);
+  padding: 0.8em 0 0;
+  border: none;
+  border-radius: 0;
   font-size: 0.92rem;
   display: none;
 }
+/* Notices / form feedback: plain coloured text on white,
+   no tinted fill and no border box. */
 .form-message.success {
   display: block;
-  background: rgba(79, 167, 135, 0.14);
+  background: transparent;
   color: var(--color-accent-dark);
 }
 .form-message.error {
   display: block;
-  background: rgba(192, 57, 43, 0.1);
+  background: transparent;
   color: var(--color-danger);
 }
 
@@ -435,10 +443,14 @@ img { max-width: 100%; display: block; }
 
 .char-count { text-align: right; font-size: 0.8rem; color: var(--color-text-muted); }
 
+/* Sign-in prompt (forum guest prompt, buy page, admin gate):
+   plain on the white background, no tinted fill and no border
+   box. The prompt, form and button are unchanged. */
 .auth-box {
-  background: var(--color-bg-alt);
-  border-radius: var(--radius-md);
-  padding: 1.4rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
 }
 
 .empty-state {
@@ -450,9 +462,10 @@ img { max-width: 100%; display: block; }
 /* ---------- Buy page: share-a-friend box ---------- */
 .share-box:empty { margin: 0; }
 .share-form {
-  background: var(--color-bg-alt);
-  border-radius: var(--radius-sm);
-  padding: 1rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 1rem 0 0;
   margin-top: 0.6rem;
   text-align: left;
 }
@@ -465,8 +478,8 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background: var(--color-secondary-dark);
-  color: #f2e9d8;
+  background: var(--color-bg-alt);
+  color: var(--color-text);
   padding: 3rem 0 1.5rem;
   margin-top: 3rem;
 }
@@ -479,15 +492,15 @@ img { max-width: 100%; display: block; }
 @media (max-width: 760px) {
   .footer-grid { grid-template-columns: 1fr; }
 }
-.site-footer h4 { color: #fff; font-size: 1rem; }
-.site-footer a { color: #d8c9ae; }
+.site-footer h4 { color: var(--color-text); font-size: 1rem; }
+.site-footer a { color: var(--color-primary-dark); }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li { margin-bottom: 0.5rem; }
 .footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.12);
+  border-top: 1px solid var(--color-border);
   padding-top: 1.2rem;
   font-size: 0.85rem;
-  color: #b9ac95;
+  color: var(--color-text-muted);
   text-align: center;
 }
 
@@ -500,7 +513,7 @@ img { max-width: 100%; display: block; }
    ========================================================= */
 
 .admin-body {
-  background: #f2f3f6;
+  background: #ffffff;
 }
 
 /* ---------- Top bar ---------- */
@@ -624,7 +637,7 @@ img { max-width: 100%; display: block; }
   font-size: 0.72rem;
   font-weight: 800;
   padding: 0.1em 0.55em;
-  border-radius: 999px;
+  border-radius: 0;
   vertical-align: middle;
 }
 
@@ -679,7 +692,7 @@ img { max-width: 100%; display: block; }
   height: 60px;
   flex-shrink: 0;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--color-bg-alt);
   display: flex;
   align-items: center;
@@ -690,7 +703,7 @@ img { max-width: 100%; display: block; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 .volume-card h3 {
@@ -727,7 +740,7 @@ img { max-width: 100%; display: block; }
   align-items: center;
   gap: 0.35em;
   padding: 0.4em 0.8em;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1.5px dashed var(--color-border);
   background: var(--color-bg-alt);
   font-size: 0.76rem;
@@ -756,9 +769,10 @@ img { max-width: 100%; display: block; }
 
 .add-volume-panel {
   display: none;
-  background: var(--color-bg-alt);
-  border-radius: var(--radius-md);
-  padding: 1.4rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 1.4rem 0 0;
   margin-top: 1.4rem;
 }
 .add-volume-panel.open { display: block; }
@@ -814,7 +828,7 @@ img { max-width: 100%; display: block; }
 .post-avatar {
   width: 28px;
   height: 28px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--color-secondary);
   color: #fff;
   display: flex;
@@ -836,7 +850,7 @@ img { max-width: 100%; display: block; }
   width: 44px;
   height: 44px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 0;
   background: var(--color-bg-alt);
   display: block;
 }
@@ -863,12 +877,14 @@ img { max-width: 100%; display: block; }
   font-size: 0.75rem;
   font-weight: 700;
   padding: 0.2em 0.65em;
-  border-radius: 999px;
+  border-radius: 0;
 }
-.status-pill.visible { background: rgba(79, 167, 135, 0.16); color: var(--color-accent-dark); }
-.status-pill.hidden { background: rgba(192, 57, 43, 0.12); color: var(--color-danger); }
-.status-pill.pending { background: rgba(224, 122, 44, 0.16); color: var(--color-primary-dark); }
-.status-pill.sent { background: rgba(79, 167, 135, 0.16); color: var(--color-accent-dark); }
+/* Status labels: plain coloured text, no tinted pill fill
+   (the yellow pending tint is gone with the other highlights). */
+.status-pill.visible { background: transparent; color: var(--color-accent-dark); }
+.status-pill.hidden { background: transparent; color: var(--color-danger); }
+.status-pill.pending { background: transparent; color: var(--color-primary-dark); }
+.status-pill.sent { background: transparent; color: var(--color-accent-dark); }
 
 /* ---------- Toast ---------- */
 .admin-toast {

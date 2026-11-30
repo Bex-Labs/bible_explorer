@@ -287,13 +287,31 @@ create index if not exists volume_shares_created_at_idx
 -- ---------------------------------------------------------
 -- 6. Storage: volume thumbnails + e-copy download files
 -- ---------------------------------------------------------
-insert into storage.buckets (id, name, public)
-values ('volume-thumbnails', 'volume-thumbnails', true)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'volume-thumbnails', 'volume-thumbnails', true, 5242880,
+  array['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+)
 on conflict (id) do nothing;
 
-insert into storage.buckets (id, name, public)
-values ('volume-downloads', 'volume-downloads', true)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'volume-downloads', 'volume-downloads', true, 52428800,
+  array['application/pdf']
+)
 on conflict (id) do nothing;
+
+-- If the buckets already existed (created by an earlier run of this
+-- script without limits), apply the limits now.
+update storage.buckets
+set file_size_limit = 5242880,
+    allowed_mime_types = array['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+where id = 'volume-thumbnails';
+
+update storage.buckets
+set file_size_limit = 52428800,
+    allowed_mime_types = array['application/pdf']
+where id = 'volume-downloads';
 
 -- Anyone can view thumbnails/downloads (they're public marketing +
 -- free e-copy assets); only admins can upload/replace/remove them.
@@ -325,6 +343,20 @@ create policy "Admins can delete volume assets"
   for delete
   to authenticated
   using (bucket_id in ('volume-thumbnails', 'volume-downloads') and public.is_admin());
+
+-- ---------------------------------------------------------
+-- 7. Data API grants
+-- ---------------------------------------------------------
+-- From Oct 30, 2026 Supabase no longer auto-grants Data API access
+-- to new tables in the `public` schema, so grant it explicitly here.
+-- These grants only open the API surface; the Row Level Security
+-- policies above still decide what each role can actually do.
+-- (`admins` is deliberately not granted: it is only read by the
+-- security-definer is_admin() function.)
+grant insert on public.subscribers to anon, authenticated;
+grant select, insert, update, delete on public.volumes to anon, authenticated;
+grant select, insert, update, delete on public.posts to anon, authenticated;
+grant select, insert, update, delete on public.volume_shares to authenticated;
 
 -- ---------------------------------------------------------
 -- Notes

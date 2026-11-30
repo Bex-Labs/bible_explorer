@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     card.className = "region-card";
 
     const thumb = v.thumbnailUrl
-      ? '<img src="' + v.thumbnailUrl + '" alt="Volume ' + v.volume + ' cover" style="width:100%; max-width:140px; border-radius:8px; margin:0 auto 0.75rem; box-shadow:var(--shadow-soft);">'
+      ? '<img src="' + v.thumbnailUrl + '" alt="Volume ' + v.volume + ' cover" style="width:100%; max-width:140px; border-radius:0; margin:0 auto 0.75rem; box-shadow:var(--shadow-soft);">'
       : '<div class="flag">📘</div>';
 
     const buyBtn = v.amazonUrl
