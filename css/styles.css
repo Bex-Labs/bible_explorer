@@ -158,12 +158,11 @@ img { max-width: 100%; display: block; }
   width: 40px;
   height: 40px;
   flex-shrink: 0;
-  border-radius: 0;
-  background: var(--color-surface);
+  border-radius: 50%;
 }
 .nav-brand .logo-badge img {
-  height: 30px;
-  width: 30px;
+  height: 40px;
+  width: 40px;
   max-width: none;
   object-fit: contain;
 }
